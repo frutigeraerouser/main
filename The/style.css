@@ -1,0 +1,268 @@
+body {
+background-image: url("bg.jpg");
+background-size: cover;
+background-position: center;
+font-family: 'Fredoka', sans-serif;
+height: 100vh;
+margin: 0;
+
+display: flex;
+justify-content: center;
+align-items: flex-start;
+}
+
+@keyframes slideDown {
+from {
+opacity: 0;
+transform: translateY(-40px);
+}
+to {
+opacity: 1;
+transform: translateY(0);
+}
+}
+
+.card {
+background: rgba(255, 255, 255, 0.45);
+backdrop-filter: blur(4px);
+border: 2px solid rgba(255, 255, 255, 0.8);
+padding: 40px;
+border-radius: 10px;
+text-align: center;
+margin-top: 30px;
+width: 75%;
+max-width: 900px;
+padding: 50px;
+animation: slideDown 0.8s ease-out, cardFloat 5s ease-in-out 0.8s infinite;
+}
+
+h1 {
+font-size: 48px;
+margin-top: 0;
+color: rgba(0, 191, 255, 0.35);
+-webkit-text-stroke: 2px #00bfff;
+text-shadow: 0 0 15px rgba(0, 191, 255, 0.6), 0 2px 2px rgba(255, 255, 255, 0.8);
+}
+p {
+font-size: 22px;
+margin-top: 0;
+color: rgba(0, 191, 255, 0.35);
+}
+
+.bubble {
+position: absolute;
+bottom: -150px;
+border-radius: 50%;
+background: radial-gradient(circle at 30% 30%, rgba(255, 255, 255, 0.9), rgba(255, 255, 255, 0.2) 55%, rgba(0, 191, 255, 0.35));
+box-shadow: inset 0 0 12px rgba(255, 255, 255, 0.9), 0 0 15px rgba(0, 191, 255, 0.3);
+backdrop-filter: url(#fisheye) contrast(120%);
+
+animation: rise 10s infinite ease-in;
+pointer-events: none;
+}
+
+.b1 { width: 80px; height: 80px; left: 10%; animation-duration: 4.5s; animation-delay: 0s; }
+.b2 { width: 120px; height: 120px; left: 30%; animation-duration: 6s; animation-delay: -2s; }
+.b3 { width: 55px; height: 55px; left: 70%; animation-duration: 4s; animation-delay: -1s; }
+.b4 { width: 95px; height: 95px; left: 88%; animation-duration: 5.5s; animation-delay: -3.5s; }
+.b5 { width: 45px; height: 45px; left: 6%; animation-duration: 3.6s; animation-delay: -1.5s; }
+.b6 { width: 110px; height: 110px; left: 22%; animation-duration: 9s; animation-delay: -4s; }
+.b7 { width: 60px; height: 60px; left: 41%; animation-duration: 6.5s; animation-delay: -2.5s; }
+.b8 { width: 130px; height: 130px; left: 52%; animation-duration: 10s; animation-delay: -6s; }
+.b9 { width: 40px; height: 40px; left: 61%; animation-duration: 5s; animation-delay: -3s; }
+.b10 { width: 90px; height: 90px; left: 77%; animation-duration: 8s; animation-delay: -4.5s; }
+.b11 { width: 55px; height: 55px; left: 93%; animation-duration: 7s; animation-delay: -2s; }
+
+@keyframes rise {
+0% {
+transform: translateY(0) scale(0.8);
+opacity: 0;
+}
+20% {
+opacity: 0.9;
+}
+100% {
+transform: translateY(-120vh) scale(1.1);
+opacity: 0
+}
+}
+
+.container{
+display: flex;
+flex-direction: column;
+align-items: center;
+width: 100%
+z-index: 10;
+}
+
+.info-card{
+margin-top: 25px;
+background: rgba(255, 255, 255, 0.58)
+text-align: left;
+animation-delay: 0.2s;
+animation cardFloat 6s ease-in-out 1.5s infinite;
+}
+
+h2 {
+font-size: 30px;
+color; #026aa7;
+text-shadow: 0 1px 2px rgba(255, 255, 255, 0.9);
+margin-top: 0;
+margin-bottom: 16px;
+}
+
+.info-card p {
+font-size: 19px;
+line-height: 1.6;
+color: #072f49;
+margin-bottom: 12px;
+}
+
+.wii-sticker {
+position: fixed;
+bottom: 30px;
+right: 40px;
+width: 480px;
+z-index: 20;
+
+filter: drop-shadow(0 12px 20px rgba(0, 50, 120, 0.45));
+animation: wiiFloat 4s ease-in-out infinite;
+transition: transform 0.3s ease, filter 0.3s ease;
+}
+
+.wii-sticker:hover {
+animation-play-state: paused;
+transform: scale(1);
+cursor: pointer;
+
+filter:
+drop-shadow(0 0 4px #ffffff)
+drop-shadow(0 0 12px #00bfff)
+drop-shadow(0 0 25px #0099ff);
+}
+
+.wii-tooltip {
+position: absolute;
+right: 500px;
+bottom: 20px;
+width: 320px;
+
+background: rgba(255, 255, 255, 0.72);
+backdrop-filter: blur(8px);
+border: 2px solid #ffffff;
+border-radius: 18px;
+padding: 20px;
+box-shadow: 0 15px 35px rgba(0, 80, 160, 0.35), 0 0 15px rgba(0, 191, 255, 0.4);
+
+opacity: 0;
+visibility: hidden;
+transform: translateX(25px) scale(0.95);
+transition: all 0.35s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+pointer-events: none;
+}
+
+.wii-box:hover .wii-tooltip {
+opacity: 1;
+visibility: visible;
+transform: translateX(0) scale(1);
+pointer-events: auto;
+}
+
+.wii-tooltip h3 {
+margin: 0 0 8px 0;
+font-size: 20px;
+color: #0078d7;
+}
+
+.wii-tooltip p {
+font-size: 14px;
+line-height: 1.4;
+color: #072f49;
+margin: 0 0 10px 0;
+}
+
+.wii-tooltip ul {
+margin: 0;
+padding-left: 18px;
+font-size: 13px;
+line-height: 1.45;
+color: #0f3d5e;
+}
+
+.wii-tooltip li {
+margin-bottom: 5px;
+}
+
+@keyframes wiiFloat {
+0%, 100% { transform: translateY(0px); }
+50% { transform: translateY(-12px); }
+}
+
+@keyframes cardFloat {
+0%, 100% { transform: translateY(0px); }
+50% { transform: translateY(-8px); }
+}
+
+.aero-video {
+width: 100%
+max-width: 500px;
+border-radius: 14px;
+border: 2px solid rgba(255, 255, 255, 0.85);
+box-shadow: 0 10px 25px rgba(0, 80, 160, 0.35);
+margin-top: 15px;
+}
+
+.archive-card {
+margin-top: 25px;
+background: rgba(255, 255, 255, 0.45);
+text-align: center;
+}
+
+.archive-title {
+font-size: 24px;
+font-weight: 700;
+color: #03396c;
+margin: 0 0 6px 0;
+}
+
+.flash-warning {
+font-size: 14px;
+color: #b45309;
+background: rgba(255, 255, 255, 0.65);
+display: inline-block;
+padding: 4px 12px;
+border-radius: 99px;
+margin: 0 0 20px 0;
+}
+
+.btn-grid {
+display: grid;
+grid-template-columns: 1fr 1fr;
+gap: 14px;
+}
+
+.aero-btn {
+display: block;
+padding: 14px 18x;
+border-radius: 99px;
+text-decoration: none;
+color: #ffffff;
+font-size: 17px;
+font-weight: 700;
+text-shadow: 0 1px 2px rgba(0, 50, 100, 0.7);
+border: 1.5px solid #bae6fd;
+
+background linear-gradient(180deg, #7dd3fc 0%, #0284c7 49%, #0369a1 51%, #38bdf8 100%);
+box-shadow: 0 6px 15px rgba(2, 132, 199, 0.4), inset 0 2px 3px rgba(255, 255, 255, 0.9);
+transition: all 0.25s ease;
+}
+
+.aero-btn:hover {
+transform: translateY(-3px) scale(1.03);
+filter: brightness(1.12);
+box-shadow: 0 10px 22px rgba(0, 191, 255, 0.7), inset 0 2px 5px rgba(255, 255, 255, 1);
+}
+
+.aero-btn:active {
+transform: translateY(10x) scale (0.98);
+}
